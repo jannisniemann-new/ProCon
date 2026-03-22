@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procon – Produktionssteuerung</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Procon</span>
+      </div>
+      <span class="header-sub">Produktionssteuerung</span>
+    </div>
+    <div class="header-right">
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-zahl" id="statGeplant">0</span>
+          <span class="stat-label">Geplant</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-zahl" id="statProduktion">0</span>
+          <span class="stat-label">In Produktion</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-zahl" id="statFertig">0</span>
+          <span class="stat-label">Fertig</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="btn btn-primary" id="btnNeuLos">
+        <span>＋</span> Los hinzufügen
+      </button>
+      <label class="btn btn-secondary" for="csvInput">
+        <span>↑</span> CSV hochladen
+      </label>
+      <input type="file" id="csvInput" accept=".csv" style="display:none" />
+      <a class="btn btn-ghost" id="btnCsvVorlage" download="procon_vorlage.csv">
+        Vorlage herunterladen
+      </a>
+    </div>
+    <div class="toolbar-right">
+      <span class="datum" id="aktuellesDatum"></span>
+    </div>
+  </div>
+
+  <!-- KANBAN BOARD -->
+  <main class="board">
+
+    <!-- SPALTE: GEPLANT -->
+    <div class="spalte" id="spalteGeplant" data-status="geplant">
+      <div class="spalte-header spalte-header--geplant">
+        <div class="spalte-titel">
+          <span class="spalte-dot"></span>
+          Geplant
+        </div>
+        <span class="spalte-count" id="countGeplant">0</span>
+      </div>
+      <div class="spalte-body drop-zone" id="zoneGeplant" data-zone="geplant">
+        <div class="drop-hint">Los hier ablegen</div>
+      </div>
+    </div>
+
+    <!-- SPALTE: IN PRODUKTION -->
+    <div class="spalte" id="spalteProduktion" data-status="produktion">
+      <div class="spalte-header spalte-header--produktion">
+        <div class="spalte-titel">
+          <span class="spalte-dot"></span>
+          In Produktion
+        </div>
+        <span class="spalte-count" id="countProduktion">0</span>
+      </div>
+      <div class="spalte-body drop-zone" id="zoneProduktion" data-zone="produktion">
+        <div class="drop-hint">Los hier ablegen</div>
+      </div>
+    </div>
+
+    <!-- SPALTE: FERTIG -->
+    <div class="spalte" id="spalteFertig" data-status="fertig">
+      <div class="spalte-header spalte-header--fertig">
+        <div class="spalte-titel">
+          <span class="spalte-dot"></span>
+          Fertig
+        </div>
+        <span class="spalte-count" id="countFertig">0</span>
+      </div>
+      <div class="spalte-body drop-zone" id="zoneFertig" data-zone="fertig">
+        <div class="drop-hint">Los hier ablegen</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: Los hinzufügen -->
+  <div class="modal-overlay versteckt" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Neues Los anlegen</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-gruppe">
+          <label for="fLosNr">Los-Nummer *</label>
+          <input type="text" id="fLosNr" placeholder="z.B. L-001" />
+        </div>
+        <div class="form-gruppe">
+          <label for="fTeil">Teilbezeichnung *</label>
+          <input type="text" id="fTeil" placeholder="z.B. Halterung A3" />
+        </div>
+        <div class="form-row">
+          <div class="form-gruppe">
+            <label for="fStart">Startzeit *</label>
+            <input type="time" id="fStart" />
+          </div>
+          <div class="form-gruppe">
+            <label for="fEnde">Endzeit *</label>
+            <input type="time" id="fEnde" />
+          </div>
+        </div>
+        <div class="form-gruppe">
+          <label for="fMenge">Menge (Stück)</label>
+          <input type="number" id="fMenge" placeholder="z.B. 500" min="1" />
+        </div>
+        <div class="form-fehler versteckt" id="formFehler"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnAbbrechen">Abbrechen</button>
+        <button class="btn btn-primary" id="btnSpeichern">Los anlegen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast versteckt" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
